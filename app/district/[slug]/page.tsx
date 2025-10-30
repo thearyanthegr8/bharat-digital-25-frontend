@@ -28,10 +28,19 @@ async function getDistrictData(
   districtName: string
 ): Promise<PerformanceData[]> {
   try {
-    const url = `/api/district/${encodeURIComponent(districtName)}`;
+    const url = `/api/district/${districtName}`;
     console.log(`Fetching data from Next.js API: ${url}`);
 
-    const response = await axios.get(`${process.env.NEXT_PUBLIC_URL}/${url}`);
+    const response = await axios.get(
+      `${process.env.BACKEND_API_URL}/api/district`,
+      {
+        params: {
+          districtName,
+        },
+      }
+    );
+
+    console.log(response.request);
 
     const data = response.data;
 
