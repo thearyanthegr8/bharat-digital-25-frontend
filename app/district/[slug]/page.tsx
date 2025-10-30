@@ -35,7 +35,7 @@ async function getDistrictData(
       `${process.env.BACKEND_API_URL}/api/district`,
       {
         params: {
-          districtName,
+          districtName: districtName,
         },
       }
     );
