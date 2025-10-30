@@ -46,6 +46,9 @@ export default function Home() {
               `https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`
             );
             const data = await res.json();
+
+            console.log(data);
+
             setDetected(
               data.address?.state_district ||
                 data.address?.county ||
