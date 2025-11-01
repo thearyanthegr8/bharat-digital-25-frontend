@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useEffect, useMemo } from "react";
 import { districts, districtHindiMap } from "@/lib/districts";
+import { Button } from "@/components/ui/button";
 
 const hindiMessages = {
   prompt:
@@ -143,28 +144,30 @@ export default function Home() {
                 {showDropdown && filtered.length > 0 && (
                   <div className="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-md shadow-sm max-h-60 overflow-y-auto">
                     {filtered.map((district, i) => (
-                      <button
+                      <Button
                         key={i}
                         onClick={() => {
                           setSearch(district);
                           setShowDropdown(false);
                         }}
-                        className="w-full text-left px-4 py-2.5 hover:bg-gray-50 text-gray-700 text-sm border-b border-gray-100 last:border-b-0"
+                        // className="w-full text-left px-4 py-2.5 hover:bg-gray-50 text-gray-700 text-sm border-b border-gray-100 last:border-b-0"
+                        className="w-full text-left!"
+                        variant={"ghost"}
                       >
                         {districtHindiMap[district]}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 )}
               </div>
 
-              <button
+              <Button
                 onClick={() => navigate(search)}
                 disabled={!search || !districts.includes(search)}
-                className="w-full bg-gray-900 text-white py-2.5 px-4 rounded-md text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full cursor-pointer"
               >
                 सबमिट करें
-              </button>
+              </Button>
 
               {search && districtHindiMap[search] && (
                 <p className="text-sm text-gray-600 pt-2">
